@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173537">
 <title>Revista de cumpleaños de Uli</title>
 <style>
@@ -15,7 +15,7 @@ body{margin:0;overflow:hidden}
 .wash.active{opacity:.78}
 .backdrop::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,#142d3030 0,#1027289c 72%,#0c2023d9 100%),#142b2b46}
 @keyframes drift{from{transform:translate3d(-2%,-1.5%,0) scale(1)}to{transform:translate3d(2%,1.5%,0) scale(1.12)}}
-.reader{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;min-height:0}
+.reader{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh;min-height:0;padding-top:env(safe-area-inset-top,0px)}
 .viewport{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b0c1ac75 transparent}
 .stage{width:max(100%,calc(var(--page-width,210px) * var(--slots,2) + 26px));min-height:max(100%,calc(var(--page-height,373px) + 26px));display:grid;place-items:center;overflow:hidden}
 .book{position:relative;isolation:isolate;display:flex;width:calc(var(--page-width,210px) * var(--slots,2));height:var(--page-height,373px);transform:translateX(var(--shift,0px));transition:transform .58s cubic-bezier(.27,.67,.24,1);touch-action:pan-y;cursor:grab}
@@ -31,18 +31,45 @@ body{margin:0;overflow:hidden}
 .shade{z-index:1;position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#132622b3 var(--crease,80%),transparent);mix-blend-mode:multiply}
 .flip{position:absolute;z-index:2;pointer-events:none;display:none}
 .book.turning .flip{display:block}
-.toolbar{display:flex;align-items:center;justify-content:center;gap:.42rem .85rem;flex-wrap:wrap;padding:.54rem max(.45rem,env(safe-area-inset-right)) max(.54rem,env(safe-area-inset-bottom)) max(.45rem,env(safe-area-inset-left));background:#0e2226e5;border-top:1px solid #f6f3e32b;box-shadow:0 -4px 20px #07161545}
+.toolbar{position:relative;display:flex;align-items:center;justify-content:center;gap:.42rem .85rem;flex-wrap:wrap;padding:.54rem max(.55rem,env(safe-area-inset-right,0px)) calc(.54rem + env(safe-area-inset-bottom,0px)) max(.55rem,env(safe-area-inset-left,0px));background:#0e2226f7;border-top:1px solid #f6f3e32b;box-shadow:0 -4px 20px #07161545}
+.toolbar-inner{display:flex;align-items:center;justify-content:center;gap:.42rem .85rem;flex-wrap:wrap;width:min(100%,42rem);margin-inline:auto}
+.group-paging{grid-area:paging}
+.group-zoom{grid-area:zoom}
+.group-view{grid-area:view}
+#layout{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;white-space:nowrap}
+#fullscreen{display:inline-flex;align-items:center;justify-content:center;gap:.36rem;white-space:nowrap}
+.fullscreen-note{position:absolute;z-index:3;bottom:calc(100% + .45rem);inset-inline:1rem;margin:0 auto;width:fit-content;max-width:calc(100% - 2rem);padding:.55rem .75rem;border-radius:.55rem;background:#0e2226;color:inherit;text-align:center;font-size:.82rem;pointer-events:none}
+#layout svg{width:1.08rem;height:1.08rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
 .group{display:flex;align-items:center;justify-content:center;gap:.32rem}
-button{min-width:42px;min-height:42px;border:1px solid #faf6e829;border-radius:99px;padding:.46rem .75rem;background:#ffffff0b;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;transition:background .18s}
+button{min-width:44px;min-height:44px;border:1px solid #faf6e829;border-radius:99px;padding:.46rem .75rem;background:#ffffff0b;color:inherit;font:inherit;font-size:.86rem;cursor:pointer;transition:background .18s}
 button:hover:not(:disabled){background:#ffffff28}
 button:disabled{opacity:.42;cursor:default}
 button:focus-visible{outline:2px solid #caeadb;outline-offset:3px}
 .icon{padding:.45rem;display:grid;place-items:center}
 .icon svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 output{text-align:center;font-size:.84rem;min-width:4.7rem;font-variant-numeric:tabular-nums}
-#zoom-reset{min-width:3.4rem}
+#zoom-reset{min-width:3.4rem;font-variant-numeric:tabular-nums}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(max-width:480px){.toolbar{gap:.35rem .48rem}.group{gap:.25rem}button{min-width:37px;min-height:42px;padding:.38rem .52rem}output{min-width:4.25rem}.icon{padding:.35rem}}
+@media(max-width:560px) and (orientation:portrait){
+  .toolbar{padding-top:.35rem;padding-bottom:calc(.4rem + env(safe-area-inset-bottom,0px))}
+  .toolbar-inner{display:grid;grid-template:"paging paging" auto "zoom view" auto / auto auto;justify-content:space-between;gap:.3rem .4rem;width:min(100%,26rem)}
+  .group{gap:.25rem}
+  .group-paging{display:grid;grid-template-columns:minmax(44px,1fr) minmax(5rem,1.5fr) minmax(44px,1fr);border-bottom:1px solid #faf6e826;padding-bottom:.35rem}
+  .group-paging .icon{width:100%;border-radius:.75rem}
+  .group-zoom{justify-content:start}
+  .group-view{justify-content:end}
+  button{padding:.38rem .55rem}
+  .icon{padding:.35rem}
+  #zoom-reset{min-width:3.1rem}
+  #fullscreen-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:360px) and (orientation:portrait){
+  #layout .layout-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .toolbar{padding-top:.26rem;padding-bottom:calc(.26rem + env(safe-area-inset-bottom,0px))}
+  .toolbar-inner{gap:.25rem .7rem}
+}
 @media(prefers-reduced-motion:reduce){*,*::before, *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -59,19 +86,22 @@ output{text-align:center;font-size:.84rem;min-width:4.7rem;font-variant-numeric:
     </div>
   </div>
   <nav class="toolbar" aria-label="Controles de lectura">
-    <div class="group" role="group" aria-label="Pasar hojas">
-      <button id="prev" class="icon" type="button" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-      <output id="counter" aria-label="Hojas visibles"></output>
-      <button id="next" class="icon" type="button" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-    </div>
-    <div class="group" role="group" aria-label="Zoom">
-      <button id="zoom-out" class="icon" type="button" title="Reducir zoom" aria-label="Reducir zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-      <button id="zoom-reset" type="button" title="Restablecer zoom" aria-label="Restablecer zoom">100%</button>
-      <button id="zoom-in" class="icon" type="button" title="Aumentar zoom" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12"/></svg></button>
-    </div>
-    <div class="group" role="group" aria-label="Vista">
-      <button id="layout" type="button">Una hoja</button>
-      <button id="fullscreen" class="icon" type="button" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreen-path" d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    <p class="fullscreen-note" id="fullscreen-note" role="status" hidden></p>
+    <div class="toolbar-inner">
+      <div class="group group-paging" role="group" aria-label="Pasar hojas">
+        <button id="prev" class="icon" type="button" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <output id="counter" aria-label="Hojas visibles"></output>
+        <button id="next" class="icon" type="button" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="group group-zoom" role="group" aria-label="Zoom">
+        <button id="zoom-out" class="icon" type="button" title="Reducir zoom" aria-label="Reducir zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+        <button id="zoom-reset" type="button" title="Restablecer zoom" aria-label="Restablecer zoom">100%</button>
+        <button id="zoom-in" class="icon" type="button" title="Aumentar zoom" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12"/></svg></button>
+      </div>
+      <div class="group group-view" role="group" aria-label="Vista">
+        <button id="layout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM12 5v14"/></svg><span class="layout-label" id="layout-label">Una hoja</span></button>
+        <button id="fullscreen" class="icon" type="button" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullscreen-path" d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"/></svg><span id="fullscreen-label">Pantalla completa</span></button>
+      </div>
     </div>
   </nav>
   <p id="transcript" class="sr-only"></p>
@@ -104,6 +134,12 @@ let current = 0;
 let zoomIndex = 1;
 let wash = 1;
 let backgroundPage = -1;
+const fullscreenButton = el('fullscreen');
+const fullscreenNote = el('fullscreen-note');
+const root = document.documentElement;
+let enterOnInteraction = true;
+let fullscreenPending = false;
+let fullscreenNoteTimer;
 let turn,drag;
 let frame = 0;
 let settling = false;
@@ -167,7 +203,9 @@ function render(announce = false) {
   el('counter').value = range + ' / ' + pages.length;
   el('prev').disabled = !pages[neighbor(-1)];
   el('next').disabled = !pages[neighbor(1)];
-  el('layout').textContent = double ? 'Una hoja' : 'Dos hojas';
+  const layoutLabel = double ? 'Una hoja' : 'Dos hojas';
+  el('layout-label').textContent = layoutLabel;
+  el('layout').title = layoutLabel;
   el('transcript').textContent = visible.map(index => pages[index].text).join(' ');
   if (announce) el('status').textContent = (visible.length === 2 ? 'Hojas ' : 'Hoja ') + range + ' de ' + pages.length;
   const nearby = new Set(visible);
@@ -364,19 +402,51 @@ function grip(event) {
   const bounds = book.getBoundingClientRect();
   return (clamp((event.clientY - bounds.top) / bounds.height) - .5) * 2;
 }
-async function fullscreen() {
+function activeFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function showFullscreenNote(message) {
+  clearTimeout(fullscreenNoteTimer);
+  fullscreenNote.textContent = message;
+  fullscreenNote.hidden = false;
+  fullscreenNoteTimer = setTimeout(() => { fullscreenNote.hidden = true; }, 4200);
+}
+async function setFullscreen(enable,showError = false) {
+  if (fullscreenPending || enable === activeFullscreen()) return;
+  const standard = enable ? root.requestFullscreen : document.exitFullscreen;
+  const webkit = enable ? root.webkitRequestFullscreen : document.webkitExitFullscreen;
+  const standardEnabled = !enable || document.fullscreenEnabled !== false;
+  const webkitEnabled = !enable || document.webkitFullscreenEnabled !== false;
+  const request = standardEnabled && standard || webkitEnabled && webkit;
+  if (!request) {
+    if (showError) showFullscreenNote('Este navegador no admite pantalla completa para la revista.');
+    return;
+  }
+
+  fullscreenPending = true;
   try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
+    await request.call(enable ? root : document);
+    fullscreenNote.hidden = true;
+    fullscreenLabel();
   } catch {
-    el('status').textContent = 'El navegador no permitió activar la pantalla completa.';
+    if (showError) showFullscreenNote('El navegador no permitió cambiar la pantalla completa.');
+  } finally {
+    fullscreenPending = false;
   }
 }
+function tryInitialFullscreen() {
+  if (!enterOnInteraction) return;
+  enterOnInteraction = false;
+  void setFullscreen(true);
+}
 function fullscreenLabel() {
-  const label = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
-  el('fullscreen').setAttribute('aria-label',label);
-  el('fullscreen').title = label;
-  el('fullscreen-path').setAttribute('d',document.fullscreenElement ?
+  const active = activeFullscreen();
+  const label = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+  fullscreenButton.setAttribute('aria-label',label);
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fullscreenButton.title = label;
+  el('fullscreen-label').textContent = active ? 'Salir' : 'Pantalla completa';
+  el('fullscreen-path').setAttribute('d',active ?
     'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4' : 'M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5');
 }
 render();
@@ -389,12 +459,19 @@ el('zoom-out').addEventListener('click',() => setZoom(zoomIndex - 1));
 el('zoom-in').addEventListener('click',() => setZoom(zoomIndex + 1));
 el('zoom-reset').addEventListener('click',() => setZoom(1));
 el('layout').addEventListener('click',() => { manualLayout = true; setLayout(!double); });
-el('fullscreen').disabled = !document.fullscreenEnabled;
-el('fullscreen').addEventListener('click',fullscreen);
+fullscreenButton.addEventListener('click',() => {
+  enterOnInteraction = false;
+  void setFullscreen(!activeFullscreen(),true);
+});
+document.addEventListener('click',event => {
+  if (event.isTrusted && !fullscreenButton.contains(event.target)) tryInitialFullscreen();
+}, {capture:true});
 document.addEventListener('fullscreenchange',fullscreenLabel);
+document.addEventListener('webkitfullscreenchange',fullscreenLabel);
 document.addEventListener('keydown',event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input,textarea,[contenteditable]')) return;
   if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+    if (event.isTrusted) tryInitialFullscreen();
     event.preventDefault();
     go(event.key === 'ArrowLeft' ? -1 : 1);
   }
@@ -441,6 +518,7 @@ function release(event,cancelled = false) {
   const distance = (gesture.startX - event.clientX) * gesture.direction;
   const quick = distance > Math.max(27,width * .10) && performance.now() - gesture.time < 330;
   const commit = !cancelled && gesture.direction && (!gesture.moved || distance > width * .24 || quick);
+  if (commit && event.pointerType === 'touch' && event.isTrusted) tryInitialFullscreen();
   if (turn) settle(Boolean(commit));
   else if (commit) go(gesture.direction);
 }
